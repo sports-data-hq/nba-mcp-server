@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.dunkapi.com/v1/<tool>, JSON in, 
 ## DunkAPI at a glance
 
 - NBA data and odds API: NBA player props by sportsbook since 2023, plus play-by-play, shot locations and odds. REST and MCP.
-- 28 tools (27 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 31 tools (30 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.dunkapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.dunkapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,9 +44,9 @@ Every tool works the same way: POST https://mcp.dunkapi.com/v1/<tool>, JSON in, 
 
 | Credits | Tools |
 | --- | --- |
-| 1 | list_teams, search_players |
+| 1 | list_teams, search_players, get_data_status |
 | 2 | list_games, get_schedule, get_standings, get_injuries, get_ratings |
-| 5 | get_season_projections, get_projected_field, get_player_impact, get_game, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities |
+| 5 | get_season_projections, get_projected_field, get_player_impact, get_game, get_player, get_player_games, get_leaders, get_team_stats, get_odds, get_game_probabilities, get_line_at_time, get_rest_and_travel |
 | 10 | get_plays, get_shot_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines, get_prop_probabilities |
 | 25 | get_prop_projections (paid plans), get_prop_backtest |
 
@@ -208,7 +208,7 @@ See [`examples/README.md`](examples/README.md) for details. Get a free key (500 
 - **Google Sheets:** `=SDHQ("dunkapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=dunkapi-mcp
 - **REST:** `POST https://mcp.dunkapi.com/v1/<tool>` with an `x-api-key` header: https://dunkapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=dunkapi-mcp
 
-## Tools (28)
+## Tools (31)
 
 Every tool with its credit cost is in the table near the top of this README. The descriptions below cover most of them.
 
@@ -238,6 +238,9 @@ Every tool with its credit cost is in the table near the top of this README. The
 | `get_game_probabilities` | What the market thinks of a game: average implied and fair probability for the moneyline, spreads and totals |
 | `get_prop_probabilities` | What the market thinks of a game's player props: average implied and fair probability for each player and line |
 | `get_prop_backtest` | How often a kind of player prop hit against what the market implied, by your filters, since May 2023 |
+| `get_line_at_time` | A sportsbook's line at a given moment against the close, for a game or a player prop |
+| `get_rest_and_travel` | A team's rest days, back-to-backs and travel, game by game |
+| `get_data_status` | How fresh each dataset is: last updated, update cadence and status |
 
 Leagues: nba (default), wnba, ncaam, ncaaw (pass `league` to any tool).
 
