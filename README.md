@@ -33,7 +33,7 @@ Every tool works the same way: POST https://mcp.dunkapi.com/v1/<tool>, JSON in, 
 ## DunkAPI at a glance
 
 - NBA data and odds API: NBA player props by sportsbook since 2023, plus play-by-play, shot locations and odds. REST and MCP.
-- 38 tools (37 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 42 tools (41 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.dunkapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.dunkapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -44,11 +44,12 @@ Every tool works the same way: POST https://mcp.dunkapi.com/v1/<tool>, JSON in, 
 
 | Credits | Tools |
 | --- | --- |
+| 0 | get_season_file |
 | 1 | list_teams, search_players, get_data_status |
 | 2 | list_games, get_schedule, get_standings, get_injuries, get_ratings, get_rankings, get_roster, get_starting_lineups |
-| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_fantasy_points, get_odds, get_line_at_time, get_line_vs_close, get_rest_and_travel, get_game_probabilities, get_season_projections, get_projected_field, get_player_impact |
+| 5 | get_game, get_player, get_player_games, get_leaders, get_team_stats, get_fantasy_points, get_odds, get_line_at_time, get_line_vs_close, get_rest_and_travel, get_game_probabilities, get_season_projections, get_projected_field, get_player_impact, get_strength_of_schedule |
 | 10 | get_plays, get_shot_chart, get_line_movement, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities, get_fair_prices, get_lineups, get_alt_lines |
-| 25 | get_prop_backtest, get_prop_projections (paid plans) |
+| 25 | get_prop_correlation, get_prop_backtest, get_prop_projections (paid plans), get_book_accuracy |
 
 - get_odds: 5 credits a call, 10 for its bulk form (a whole day, card or league).
 - get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
